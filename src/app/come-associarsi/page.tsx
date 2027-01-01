@@ -17,11 +17,15 @@ export const metadata: Metadata = {
     openGraph: {url: "/come-associarsi", title: "Come associarsi al Circolo"},
 };
 
-const CURRENT_YEAR = new Date().getFullYear();
-const SUBSCRIPTION_PRICES_QUERY = `*[_type == "subscriptionCost" && year == ${CURRENT_YEAR}]|order(sort_order asc)`;
+// Re-render at most hourly so the year (and its prices) roll over without a redeploy.
+export const revalidate = 3600;
+
 const BANK_DETAILS_QUERY = `*[_type == "bankInfo"][0]`;
 
 export default async function ComeAssociarsiPage() {
+    // Computed per render, not at module load, so it is never frozen at build time.
+    const CURRENT_YEAR = new Date().getFullYear();
+    const SUBSCRIPTION_PRICES_QUERY = `*[_type == "subscriptionCost" && year == ${CURRENT_YEAR}]|order(sort_order asc)`;
     const subscriptionPrices = await client.fetch<SubscriptionCostType[]>(SUBSCRIPTION_PRICES_QUERY);
     const bankDetails = await client.fetch<BankDetailsType>(BANK_DETAILS_QUERY);
     return (
@@ -31,7 +35,7 @@ export default async function ComeAssociarsiPage() {
                 <SectionTitle
                     kicker="Associazione"
                     title="Come Associarsi"
-                    subtitle="Informazioni su come diventare socio, modalità di adesione e quota associativa per il 2026."
+                    subtitle={`Informazioni su come diventare socio, modalità di adesione e quota associativa per il ${CURRENT_YEAR}.`}
                 />
 
                 <div className="mt-10 grid gap-8 lg:grid-cols-2">
@@ -100,7 +104,8 @@ export default async function ComeAssociarsiPage() {
                                 <div>
                                     <p className="font-bold text-primary">Compila e firma</p>
                                     <p className="text-neutral-600 text-sm">Compila il modulo in ogni sua parte e apponi
-                                        firme olografe (per i minori è necessaria la firma di un genitore/tutore).</p>
+                                        firme olografe (per i minori è necessaria la firma di un genitore/tutore).<br/>
+                                        <strong>Ricorda di inserire la tua email per ricevere la tessera.</strong></p>
                                 </div>
                             </li>
                             <li className="flex gap-4">
