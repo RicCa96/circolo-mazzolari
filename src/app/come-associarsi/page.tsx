@@ -73,6 +73,11 @@ export default async function ComeAssociarsiPage() {
                                                 className="text-secondary hover:text-secondary/80"/>
                                 </div>
                             </div>
+                            <div
+                                className="bg-white p-4 rounded-xl border border-secondary/20 text-sm mb-4">
+                                <p className="mb-1 text-neutral-400 uppercase font-bold tracking-wider text-xs">Intestato a</p>
+                                <p className="text-secondary font-bold">{bankDetails.iban_holder}</p>
+                            </div>
                             <p className="text-sm text-secondary">
                                 Presso <span className="font-semibold">{bankDetails.iban_bank}</span>.<br/>
                                 Specificando <span className="font-semibold">Cognome e Nome</span> del/degli iscritto/i.
